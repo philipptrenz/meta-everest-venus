@@ -6,7 +6,7 @@ SRC_URI = " \
     git://github.com/philipptrenz/venus-everest-modules.git;protocol=https;branch=main \
     git://github.com/EVerest/EVerest.git;protocol=https;nobranch=1;name=everest;subdir=EVerest \
 "
-SRCREV = "e9d43882db8d43e89ba15e3b6e262364d53bc467"
+SRCREV = "d9fcc073f4204da1b46012e879fab2f012b80623"
 # 2026.10.1, as in the workspace Cargo.toml
 SRCREV_everest = "6ec45dd0bf8aa104074d659aad5488dba393145d"
 SRCREV_FORMAT = "default_everest"

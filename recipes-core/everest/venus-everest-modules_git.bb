@@ -5,11 +5,14 @@ LICENSE = "CLOSED"
 SRC_URI = " \
     git://github.com/philipptrenz/venus-everest-modules.git;protocol=https;branch=main \
     git://github.com/EVerest/EVerest.git;protocol=https;nobranch=1;name=everest;subdir=EVerest \
+    git://github.com/victronenergy/venus-rust-libs.git;protocol=https;nobranch=1;name=rustlibs;subdir=venus-rust-libs \
 "
-SRCREV = "d9fcc073f4204da1b46012e879fab2f012b80623"
+SRCREV = "7194201141b431975deb7b45cb70b627108be575"
 # 2026.10.1, as in the workspace Cargo.toml
 SRCREV_everest = "6ec45dd0bf8aa104074d659aad5488dba393145d"
-SRCREV_FORMAT = "default_everest"
+# velib and s2-evse, as in the workspace Cargo.lock
+SRCREV_rustlibs = "c398b594192787befc11c54ee0c668a2a33dbca2"
+SRCREV_FORMAT = "default_everest_rustlibs"
 S = "${WORKDIR}/git"
 
 require ${BPN}-crates.inc
@@ -28,15 +31,20 @@ export CARGO_PROFILE_RELEASE_PANIC = "abort"
 export EVEREST_CORE_ROOT = "${STAGING_DATADIR}/everest"
 export EVEREST_RS_LINK_DEPENDENCIES = "${WORKDIR}/everestrs-link-dependencies.txt"
 
-# everestrs from the EVerest checkout above, which bitbake fetches, not cargo
+# everestrs, velib and s2-evse from the checkouts above, which bitbake fetches, not cargo
 do_configure:append() {
     e=${WORKDIR}/EVerest/lib/everest/framework/everestrs
+    r=${WORKDIR}/venus-rust-libs
     cat >> ${CARGO_HOME}/config.toml <<END
 [patch."https://github.com/EVerest/EVerest.git"]
 everestrs = { path = "$e/everestrs" }
 everestrs-build = { path = "$e/everestrs-build" }
+[patch."https://github.com/victronenergy/venus-rust-libs.git"]
+velib = { path = "$r/velib" }
+s2-evse = { path = "$r/s2-evse" }
 END
-    sed -i '/^source = "git+https:\/\/github.com\/EVerest\/EVerest.git/d' ${S}/Cargo.lock
+    sed -i -e '/^source = "git+https:\/\/github.com\/EVerest\/EVerest.git/d' \
+        -e '/^source = "git+https:\/\/github.com\/victronenergy\/venus-rust-libs.git/d' ${S}/Cargo.lock
 }
 
 # What everest-core's CMake writes for its own Rust modules

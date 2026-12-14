@@ -7,11 +7,11 @@ SRC_URI = " \
     git://github.com/EVerest/EVerest.git;protocol=https;nobranch=1;name=everest;subdir=EVerest \
     git://github.com/victronenergy/venus-rust-libs.git;protocol=https;nobranch=1;name=rustlibs;subdir=venus-rust-libs \
 "
-SRCREV = "7194201141b431975deb7b45cb70b627108be575"
+SRCREV = "1133042e2f7f4225cfe7edfcee7d8340bd45ef2b"
 # 2026.10.1, as in the workspace Cargo.toml
 SRCREV_everest = "6ec45dd0bf8aa104074d659aad5488dba393145d"
 # velib and s2-evse, as in the workspace Cargo.lock
-SRCREV_rustlibs = "c398b594192787befc11c54ee0c668a2a33dbca2"
+SRCREV_rustlibs = "98d1e812dfdac85f40fcc0fe6abf7242f063019c"
 SRCREV_FORMAT = "default_everest_rustlibs"
 S = "${WORKDIR}/git"
 
